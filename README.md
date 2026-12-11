@@ -2,48 +2,49 @@
 
 Коллекции и работа с файлами в Java
 
-Данный репозиторий содержит решение практической работы № 6. В ходе работы освоены коллекции Java: тестирование ArrayList и LinkedList, а также создание собственной реализации коллекции, аналогичной ArrayList. Дополнительно реализована работа с текстовыми файлами: запись введённой с клавиатуры информации, вывод содержимого файла на экран, замена содержимого файла и добавление текста в конец файла.
+Данный репозиторий содержит решение практической работы № 6. В ходе работы изучена работа с различными коллекциями в Java (ArrayList, LinkedList, собственная реализация списка по образцу ArrayList) и освоена работа с текстовыми файлами: запись введённой с клавиатуры информации, вывод содержимого файла на экран, замена содержимого файла и добавление текста в конец файла.
 
 Структура проекта
 
-Код разделён на пакеты по темам практической работы:
+Код разделён на независимые директории, соответствующие частям практики:
 
-pr6.collections — коллекции: классы TestArrayList, TestLinkedList, MyArrayList.
-pr6.files — работа с файлами: классы WriteToFile, ReadFromFile, ReplaceFileContent, AppendToFile.
+collections — Коллекции, очереди, списки в Java: классы TestArrayList, TestLinkedList, MyArrayList.
+files — Работа с файлами (ПР № 16): классы WriteToFile, ReadFromFile, ReplaceFileContent, AppendToFile.
 Содержание выполненных работ
 Практическая работа № 6. Коллекции, очереди, списки в Java
 
 Цель: изучение работы с различными коллекциями в Java.
 
 Задание 1. Протестировать работу коллекции ArrayList.
-Класс TestArrayList демонстрирует основные методы ArrayList<String>: добавление элементов (add, add(index, obj)), получение элемента по индексу (get), установка значения (set), определение размера (size), проверка наличия элемента (contains), удаление конкретного объекта и удаление по индексу (remove), преобразование списка в массив (toArray) и обход через цикл for-each.
+Класс TestArrayList создаёт типизированный список ArrayList<String> и демонстрирует основные методы интерфейса List: добавление в конец (add) и по индексу (add(1, "Италия") — нумерация с нуля), получение элемента по индексу (get(1)), установка нового значения (set(1, "Дания")), размер списка (size()), проверка наличия элемента (contains("Германия")), удаление конкретного объекта и удаление по индексу (remove), преобразование списка в массив (toArray()) и обход элементов циклом for-each. В начале программы выполняется та же последовательность действий, что и в примере методички (класс CollectionApp).
 
 Задание 2. Протестировать работу коллекции LinkedList.
-Класс TestLinkedList показывает работу связанного списка LinkedList<String> и LinkedList<Person>: методы добавления в начало/конец (addFirst, addLast), удаления первого/последнего элемента (removeFirst, removeLast), получения первого/последнего элемента (getFirst, getLast), а также стандартные методы интерфейса Collection (add, remove, contains, size). Класс Person хранит имя и предоставляет метод getName().
+Класс TestLinkedList создаёт два списка: строковый и список объектов собственного класса Person (поле name, метод getName()). Демонстрируются специфичные методы связанного списка — добавление в начало и конец (addFirst, addLast), удаление первого и последнего элемента (removeFirst, removeLast), получение первого элемента (getFirst) — наряду со стандартными методами интерфейса Collection (add, remove, contains, size, set, for-each). Показано, что одно и то же действие выполнимо разными способами: addFirst("Испания") эквивалентно add(0, "Испания").
 
 Задание 3. Создать свою коллекцию, такую же как и ArrayList.
-Класс MyArrayList<E> реализует интерфейс List<E> и повторяет логику ArrayList: внутреннее хранение в массиве Object[] elements, динамическое увеличение ёмкости при переполнении (удвоение массива и копирование элементов), реализация методов add(E e), add(int index, E element), get(int index), set(int index, E element), remove(int index), remove(Object o), contains(Object o), size(), isEmpty(), clear(), indexOf(Object o), lastIndexOf(Object o), subList(int fromIndex, int toIndex), toArray(), обход через итератор. Поддерживается проверка индексов и выброс IndexOutOfBoundsException.
+Класс MyArrayList<E> реализует интерфейс List<E> и повторяет устройство ArrayList: внутреннее хранение в массиве Object[] elements, начальная ёмкость 10 (конструктор MyArrayList()), задание ёмкости в конструкторе (MyArrayList(int capacity)), динамическое увеличение массива при переполнении через удвоение ёмкости и System.arraycopy (метод ensureCapacity). Реализованы методы add(E e) и add(int index, E element) со сдвигом элементов вправо, get, set, remove(int index) со сдвигом влево и занулением последней ячейки, remove(Object o), contains, indexOf, lastIndexOf, size, isEmpty, clear, toArray, subList и обход через собственный iterator() с hasNext/next. При выходе за границы выбрасывается IndexOutOfBoundsException.
 
 Практическая работа № 16. Работа с файлами
 
-Цель: освоить на практике работу с файлами на языке Java, получить навыки чтения и записи данных в файл.
+Цель: освоить на практике работу с файлами на языке Java, получить практические навыки по чтению и записи данных в файл.
 
 Задание 1. Реализовать запись в файл введённой с клавиатуры информации.
-Класс WriteToFile запрашивает у пользователя строку через Scanner, записывает её в файл notes.txt с помощью FileWriter в режиме перезаписи (append = false), затем дописывает перевод строки и символ 'E' методом append(), вызывает flush() для принудительной записи буфера.
+Класс WriteToFile запрашивает строку через Scanner, открывает FileWriter на файл notes.txt с флагом append = false (файл перезаписывается), записывает строку методом write(text), затем дописывает перевод строки и символ 'E' методом append(), вызывает flush() для принудительного сброса буфера. Ошибки ввода-вывода ловятся в catch (IOException ex) с выводом ex.getMessage(). Ресурс закрывается автоматически через try-with-resources.
 
 Задание 2. Реализовать вывод информации из файла на экран.
-Класс ReadFromFile открывает файл notes.txt через FileReader и читает его посимвольно в цикле while ((c = reader.read()) != -1), выводя каждый символ на экран через System.out.print((char)c).
+Класс ReadFromFile открывает notes.txt через FileReader и читает файл посимвольно в цикле while ((c = reader.read()) != -1), выводя каждый символ через System.out.print((char) c). Ошибки чтения обрабатываются в catch (IOException ex).
 
 Задание 3. Заменить информацию в файле на информацию, введённую с клавиатуры.
-Класс ReplaceFileContent считывает новую строку с клавиатуры и полностью перезаписывает файл notes.txt новым содержимым через FileWriter с параметром false (перезапись).
+Класс ReplaceFileContent считывает новую строку с клавиатуры и полностью перезаписывает notes.txt через FileWriter с параметром false (перезапись), после чего вызывает flush(). Старое содержимое файла теряется.
 
 Задание 4. Добавить в конец исходного файла текст, введённый с клавиатуры.
-Класс AppendToFile запрашивает строку и дописывает её в конец файла notes.txt через FileWriter с параметром true (дозапись), после чего выводит подтверждение о добавлении текста.
+Класс AppendToFile запрашивает строку и дописывает её в конец notes.txt через FileWriter с параметром true (дозапись), затем выводит подтверждение. Существующее содержимое файла сохраняется, новый текст добавляется после него.
 
 Использованные классы и методы
-java.util.ArrayList, java.util.LinkedList, java.util.List, java.util.Collection — коллекции списков; методы add, addFirst, addLast, remove, removeFirst, removeLast, get, set, contains, size, toArray, обход через for-each.
-java.util.Scanner — ввод данных с клавиатуры.
-java.io.FileWriter, java.io.FileReader, java.io.Writer, java.io.Reader — запись и чтение текстовых файлов; конструкторы с путём к файлу и флагом append, методы write(String), append(char), flush(), read().
-try-with-resources — автоматическое закрытие потоков ввода-вывода.
-catch (IOException ex) — обработка ошибок ввода-вывода с выводом сообщения исключения.
-собственная коллекция MyArrayList<E> — внутренний массив Object[], управление ёмкостью, реализация методов интерфейса List<E>.
+java.util.ArrayList<E> — простой список с изменяемой длиной; конструкторы ArrayList(), ArrayList(Collection<? extends E> col), ArrayList(int capacity); методы add, add(int index, E obj), get(int index), set(int index, E obj), remove, contains, size, toArray, обход через for-each (интерфейс Iterable).
+java.util.LinkedList<E> — связанный список; реализует List, Queue, Deque; конструкторы LinkedList(), LinkedList(Collection<? extends E> col); методы addFirst/offerFirst, addLast/offerLast, removeFirst/pollFirst, removeLast/pollLast, getFirst/peekFirst, getLast/peekLast, плюс методы Collection (add, remove, contains, size).
+собственная коллекция MyArrayList<E> — внутренний массив Object[], управление ёмкостью (ensureCapacity), реализация методов интерфейса List<E>, итератор.
+java.util.Scanner — ввод строк и чисел с клавиатуры.
+java.io.FileWriter (наследник Writer) — запись текстовых файлов; конструкторы с путём к файлу и флагом append; методы write(String), append(char), flush().
+java.io.FileReader (наследник Reader) — чтение текстовых файлов; метод read() возвращает int (символ) или -1 в конце файла.
+try-with-resources — автоматическое закрытие потоков после блока; catch (IOException ex) — обработка ошибок ввода-вывода, вывод ex.getMessage().
